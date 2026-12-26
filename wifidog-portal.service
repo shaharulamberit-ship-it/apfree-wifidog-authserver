@@ -1,0 +1,15 @@
+[Unit]
+Description=WiFiDog voucher portal (demo)
+After=network.target
+
+[Service]
+User=wifiportal
+WorkingDirectory=/opt/wifidog-portal
+EnvironmentFile=/etc/wifidog-portal.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/wifidog-portal/venv/bin/python demo.py
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
